@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded" demote-non-dropping-particle="never">
+  <info>
+    <title>Nuclear Science and Techniques (NST 2026 v4)</title>
+    <id>https://www.zotero.org/styles/nst-2026-v4</id>
+    <category citation-format="numeric"/>
+    <category field="physics"/>
+    <summary>Custom style based on NST editorial instructions supplied in December 2026.</summary>
+    <updated>2026-12-22T14:54:00+00:00</updated>
+  </info>
+  <locale xml:lang="en">
+    <terms>
+      <term name="et-al">et al.</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with="." delimiter=", " delimiter-precedes-et-al="never"/>
+      <et-al font-style="italic"/>
+      <substitute>
+        <names variable="editor">
+          <name initialize-with="." delimiter=", "/>
+          <label form="short" prefix=" (" suffix=")"/>
+        </names>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued" prefix="(" suffix=")">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="doi">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+    </choose>
+  </macro>
+  <macro name="journal-details">
+    <group delimiter=", ">
+      <group delimiter=" ">
+        <text variable="container-title" form="short"/>
+        <text variable="volume" font-weight="bold"/>
+      </group>
+      <choose>
+        <if variable="page">
+          <text variable="page"/>
+        </if>
+        <else>
+          <text variable="number"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="publication">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=" ">
+          <text macro="journal-details"/>
+          <text macro="year"/>
+        </group>
+      </if>
+      <else-if type="book" match="any">
+        <group delimiter=" ">
+          <group delimiter=", ">
+            <text variable="edition" suffix=" ed."/>
+            <text variable="publisher"/>
+            <text variable="publisher-place"/>
+          </group>
+          <text macro="year"/>
+        </group>
+      </else-if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=" ">
+          <group delimiter=", ">
+            <text variable="container-title" prefix="in "/>
+            <names variable="editor">
+              <name initialize-with="." delimiter=", "/>
+              <label form="short" prefix=" (" suffix=")"/>
+            </names>
+            <text variable="publisher"/>
+            <text variable="publisher-place"/>
+            <text variable="page" prefix="pp. "/>
+          </group>
+          <text macro="year"/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=" ">
+          <group delimiter=", ">
+            <text variable="container-title"/>
+            <text variable="publisher"/>
+            <text variable="number"/>
+          </group>
+          <text macro="year"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography et-al-min="4" et-al-use-first="3" second-field-align="flush" entry-spacing="0">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout>
+      <text variable="citation-number" suffix="] " prefix="["/>
+      <group delimiter=" ">
+        <choose>
+          <if type="book">
+            <group delimiter=". ">
+              <group>
+                <group delimiter=", ">
+                  <text macro="author"/>
+                  <text variable="title"/>
+                  <choose>
+                    <if variable="edition">
+                      <group delimiter=" ">
+                        <number variable="edition" form="ordinal"/>
+                        <text value="edn."/>
+                      </group>
+                    </if>
+                  </choose>
+                </group>
+                <group delimiter=", " prefix=" (" suffix=")">
+                  <text variable="publisher"/>
+                  <text variable="publisher-place"/>
+                  <date variable="issued">
+                    <date-part name="year"/>
+                  </date>
+                </group>
+                <group prefix=", " delimiter=" ">
+                  <label variable="page" form="short"/>
+                  <text variable="page"/>
+                </group>
+              </group>
+              <text macro="doi"/>
+            </group>
+          </if>
+          <else-if type="chapter">
+            <group delimiter=". ">
+              <group>
+                <group delimiter=", ">
+                  <text macro="author"/>
+                  <text variable="title"/>
+                  <text variable="container-title" prefix="in "/>
+                  <names variable="editor" prefix="ed. by ">
+                    <name initialize-with="." delimiter=", "/>
+                  </names>
+                </group>
+                <group delimiter=", " prefix=" (" suffix=")">
+                  <text variable="publisher"/>
+                  <text variable="publisher-place"/>
+                  <date variable="issued">
+                    <date-part name="year"/>
+                  </date>
+                </group>
+                <group prefix=", " delimiter=" ">
+                  <label variable="page" form="short"/>
+                  <text variable="page"/>
+                </group>
+              </group>
+              <text macro="doi"/>
+            </group>
+          </else-if>
+          <else-if type="paper-conference">
+            <group delimiter=". ">
+              <group>
+                <group delimiter=", ">
+                  <text macro="author"/>
+                  <text variable="title"/>
+                  <text variable="container-title" prefix="in "/>
+                </group>
+                <group delimiter=", " prefix=" (" suffix=")">
+                  <text variable="publisher"/>
+                  <text variable="publisher-place"/>
+                  <date variable="issued">
+                    <date-part name="year"/>
+                  </date>
+                </group>
+                <group delimiter=" " prefix=", ">
+                  <label variable="page" form="short"/>
+                  <text variable="page"/>
+                </group>
+              </group>
+              <text macro="doi"/>
+            </group>
+          </else-if>
+          <else-if type="report">
+            <group delimiter=". ">
+              <group delimiter=", ">
+                <text macro="author"/>
+                <text variable="title"/>
+              </group>
+              <group delimiter=" ">
+                <group delimiter=" ">
+                  <choose>
+                    <if variable="genre">
+                      <text variable="genre"/>
+                    </if>
+                    <else-if variable="number">
+                      <text value="Technical Report"/>
+                    </else-if>
+                  </choose>
+                  <text variable="number"/>
+                </group>
+                <group delimiter=", " prefix="(" suffix=")">
+                  <text variable="publisher"/>
+                  <text variable="publisher-place"/>
+                  <date variable="issued">
+                    <date-part name="year"/>
+                  </date>
+                </group>
+              </group>
+              <text macro="doi"/>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=". " suffix=".">
+              <group delimiter=", ">
+                <text macro="author"/>
+                <text variable="title"/>
+              </group>
+              <text macro="publication"/>
+            </group>
+            <text macro="doi" prefix=" "/>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>
